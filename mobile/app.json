@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "RepUp",
+    "slug": "repup",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.repup.app"
+    },
+    "android": {
+      "package": "com.repup.app"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

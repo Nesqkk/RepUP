@@ -1,0 +1,6 @@
+const words:Record<string,string>={zero:'0',um:'1',uma:'1',dois:'2',duas:'2',tres:'3',quatro:'4',cinco:'5',seis:'6',sete:'7',oito:'8',nove:'9',dez:'10',vinte:'20',trinta:'30',quarenta:'40',cinquenta:'50',sessenta:'60',setenta:'70',oitenta:'80',noventa:'90',cem:'100'};
+function clean(s:string){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/,/g,'.').replace(/\b[a-z]+\b/g,w=>words[w]??w).replace(/\b(\d+) e (\d+)\b/g,(_,a,b)=>String(+a + +b));}
+export function number(s:string){const v=clean(s).replace(/\s*(kg|quilos?|cm|centimetros?|%|dias?|anos?|segundos?|repeticoes|series)$/,'').trim();return /^\d+(\.\d+)?$/.test(v)?Number(v):NaN;}
+export function height(s:string){const v=clean(s);if(/\s*m$/.test(v))return number(v.replace(/\s*m$/,''))*100;const n=number(v);return n<3?n*100:n;}
+export function duration(s:string){const v=clean(s).replace(/\s+e\s+/g,' ');if(v==='meia hora')return 30;const h=v.match(/^(\d+(?:\.\d+)?)\s*(?:horas?|h)\s*(?:(\d+)\s*(?:minutos?|min|m)?)?$/);if(h)return +h[1]*60+ +(h[2]||0);const a=v.match(/^(\d+(?:\.\d+)?)\s*(?:minutos?|min|m)?$/);return a?+a[1]:NaN;}
+export function checked(v:number,label:string,min=0,max=1000){if(!Number.isFinite(v)||v<min||v>max)throw Error(label+': informe um valor entre '+min+' e '+max);return v;}

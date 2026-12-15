@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  password String
+  name String
+  profile UserProfile?
+  workouts Workout[]
+  sessions WorkoutSession[]
+  measurements BodyMeasurement[]
+}
+model UserProfile {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  heightCm Float
+  age Int
+  goal String
+  experience String
+  frequency Int
+  healthStatus String?
+  examStatus String?
+}
+model Exercise {
+  id String @id @default(uuid())
+  name String @unique
+  muscle String
+  items WorkoutExercise[]
+  sets ExerciseSet[]
+}
+model Workout {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name String
+  items WorkoutExercise[]
+  sessions WorkoutSession[]
+}
+model WorkoutExercise {
+  id String @id @default(uuid())
+  workoutId String
+  workout Workout @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+  sets Int
+  reps Int
+  restSeconds Int
+}
+model WorkoutSession {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workoutId String
+  workout Workout @relation(fields: [workoutId], references: [id])
+  startedAt DateTime @default(now())
+  endedAt DateTime?
+  sets ExerciseSet[]
+}
+model ExerciseSet {
+  id String @id @default(uuid())
+  sessionId String
+  session WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+  reps Int
+  loadKg Float
+}
+model BodyMeasurement {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightKg Float
+  bodyFat Float?
+  waistCm Float?
+  createdAt DateTime @default(now())
+}

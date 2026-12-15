@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: repup
+      POSTGRES_PASSWORD: repup_local
+      POSTGRES_DB: repup
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - repup_data:/var/lib/postgresql/data
+volumes:
+  repup_data:
