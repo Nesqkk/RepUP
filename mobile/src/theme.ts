@@ -1,3 +1,54 @@
-import {StyleSheet} from 'react-native';
-export const C={bg:'#080B10',card:'#111C2E',blue:'#3478F6',text:'#F1F3F5',muted:'#A6C8FF'};
-export const s=StyleSheet.create({root:{flex:1,backgroundColor:C.bg,paddingTop:28},content:{padding:20,gap:16,paddingBottom:32},logo:{color:C.text,fontSize:38,fontWeight:'900',fontStyle:'italic'},heading:{color:C.text,fontSize:24,fontWeight:'800'},text:{color:C.text,fontSize:15,lineHeight:23},card:{backgroundColor:C.card,borderRadius:22,padding:18,gap:12},input:{backgroundColor:C.bg,color:C.text,borderRadius:12,padding:15,borderWidth:1,borderColor:'#344765'},button:{backgroundColor:C.blue,padding:15,borderRadius:12,alignItems:'center'},nav:{flexDirection:'row',justifyContent:'space-around',padding:16,backgroundColor:C.card},label:{color:C.muted,fontSize:12,fontWeight:'700'},hero:{backgroundColor:'#172C50',borderRadius:24,padding:18,gap:12},art:{width:'100%',height:150},muted:{color:'#A6C8FF',fontSize:13}});
+import { StyleSheet } from 'react-native';
+
+export const C = {
+  bg: '#030508',
+  panel: '#080E19',
+  card: '#101D33',
+  raised: '#1A2C48',
+  line: '#263B59',
+  text: '#F5F8FF',
+  muted: '#ACBDD6',
+  accent: '#80B8FF',
+  label: '#D4E2FA',
+  primary: '#235FD1',
+  selected: '#15335F',
+  hero: '#10274D',
+  outline: '#617CA3',
+  ink: '#061327',
+  error: '#FFA799',
+};
+
+export const s = StyleSheet.create({
+  root: { flex: 1, backgroundColor: C.bg },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  heading: { fontSize: 23, lineHeight: 29, color: C.text, letterSpacing: -0.75, fontWeight: '700' },
+  title: { fontSize: 36, lineHeight: 41, letterSpacing: -1.6, fontWeight: '700', color: C.text },
+  text: { fontSize: 15, lineHeight: 22, color: C.text },
+  strong: { fontSize: 16, lineHeight: 21, fontWeight: '600', color: C.text },
+  muted: { fontSize: 14, lineHeight: 21, color: C.muted },
+  label: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: C.label },
+  eyebrow: { fontSize: 11, lineHeight: 16, fontWeight: '700', letterSpacing: 1.6, color: C.muted },
+  card: { padding: 21, borderRadius: 22, backgroundColor: C.card, gap: 14 },
+  input: {
+    color: C.text,
+    backgroundColor: C.panel,
+    borderRadius: 13,
+    paddingHorizontal: 15,
+    paddingVertical: 13,
+    fontSize: 16,
+    minHeight: 50,
+    borderWidth: 1,
+    borderColor: C.outline,
+  },
+  selected: { backgroundColor: C.selected, borderColor: C.accent },
+  error: { color: C.error, fontSize: 14, lineHeight: 20 },
+  circle: {
+    height: 42,
+    width: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: C.raised,
+  },
+});
